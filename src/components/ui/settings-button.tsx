@@ -1,4 +1,4 @@
-import React from 'react'
+
 import { Settings } from 'lucide-react'
 import { Button } from './button'
 import { motion } from 'framer-motion'

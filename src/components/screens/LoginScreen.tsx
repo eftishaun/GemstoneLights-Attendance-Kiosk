@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -7,8 +7,7 @@ import { BeamsBackground } from '@/components/ui/beams-background'
 import { NFCAnimation } from '@/components/ui/nfc-animation'
 import { ShiningText } from '@/components/ui/shining-text'
 import { AnimatedCard } from '@/components/ui/animated-card'
-import { useTheme } from '@/contexts/ThemeContext'
-import { KeyRound, Loader2, Shield, CreditCard } from 'lucide-react'
+import { Loader2, Shield, CreditCard } from 'lucide-react'
 import { formatTime, formatDate } from '@/lib/utils'
 import type { LoginMethod } from '@/types'
 
@@ -28,7 +27,6 @@ export function LoginScreen({
   const [currentTime, setCurrentTime] = useState(new Date())
   const [pinInput, setPinInput] = useState('')
   const [isListeningForNfc, setIsListeningForNfc] = useState(false)
-  const { theme } = useTheme()
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -157,7 +155,7 @@ export function LoginScreen({
             src="/logo.svg" 
             alt="Gemstone Lights" 
             className="w-full h-auto object-contain max-h-32"
-            onError={(e) => {
+            onError={() => {
               console.log('Logo failed to load from /logo.svg')
             }}
           />

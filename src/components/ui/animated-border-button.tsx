@@ -17,7 +17,7 @@ export function AnimatedBorderButton({
 }: AnimatedBorderButtonProps) {
   return (
     <Button 
-      size={size}
+      size="lg"
       className={cn(
         "relative bg-transparent hover:bg-white/10 text-white px-8 py-4 text-lg font-semibold rounded-full border border-white/30 backdrop-blur-sm transition-all duration-200 whitespace-nowrap",
         className

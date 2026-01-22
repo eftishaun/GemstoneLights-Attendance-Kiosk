@@ -1,17 +1,14 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
 import { SettingsButton } from '@/components/ui/settings-button'
 import { BeamsBackground } from '@/components/ui/beams-background'
-import { useTheme } from '@/contexts/ThemeContext'
 import { 
   ArrowLeft,
   LogIn,
   LogOut,
   Coffee,
-  Play,
-  User
+  Play
 } from 'lucide-react'
 import { formatTime, formatDate } from '@/lib/utils'
 import type { ClockAction, Employee } from '@/types'
@@ -24,9 +21,8 @@ interface ActionSelectionScreenProps {
   isOnline: boolean
 }
 
-export function ActionSelectionScreen({ employee, onActionSelect, onBack, isNfcReady, isOnline }: ActionSelectionScreenProps) {
+export function ActionSelectionScreen({ employee, onActionSelect, onBack }: ActionSelectionScreenProps) {
   const [currentTime, setCurrentTime] = useState(new Date())
-  const { theme } = useTheme()
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -77,7 +73,7 @@ export function ActionSelectionScreen({ employee, onActionSelect, onBack, isNfcR
             src="/logo.svg" 
             alt="Gemstone Lights" 
             className="w-full h-auto object-contain max-h-32"
-            onError={(e) => {
+            onError={() => {
               console.log('Logo failed to load from /logo.svg')
             }}
           />

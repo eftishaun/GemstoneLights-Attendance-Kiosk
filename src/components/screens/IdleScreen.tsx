@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { AnimatedBorderButton } from '@/components/ui/animated-border-button'
 import { SettingsButton } from '@/components/ui/settings-button'
 import { BeamsBackground } from '@/components/ui/beams-background'
-import { useTheme } from '@/contexts/ThemeContext'
 import { ArrowRight } from 'lucide-react'
 import { formatTime, formatDate } from '@/lib/utils'
 
@@ -13,9 +12,8 @@ interface IdleScreenProps {
   isOnline: boolean
 }
 
-export function IdleScreen({ onContinue, isNfcReady, isOnline }: IdleScreenProps) {
+export function IdleScreen({ onContinue }: IdleScreenProps) {
   const [currentTime, setCurrentTime] = useState(new Date())
-  const { theme } = useTheme()
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -46,7 +44,7 @@ export function IdleScreen({ onContinue, isNfcReady, isOnline }: IdleScreenProps
             src="/logo.svg" 
             alt="Gemstone Lights" 
             className="w-full h-auto object-contain max-h-32"
-            onError={(e) => {
+            onError={() => {
               console.log('Logo failed to load from /logo.svg')
             }}
           />

@@ -1,10 +1,9 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { SettingsButton } from '@/components/ui/settings-button'
 import { BeamsBackground } from '@/components/ui/beams-background'
 import { CircularLoader } from '@/components/ui/circular-loader'
-import { useTheme } from '@/contexts/ThemeContext'
 import { AlertCircle, RefreshCw, HelpCircle } from 'lucide-react'
 import { formatTime, formatDate } from '@/lib/utils'
 
@@ -16,7 +15,6 @@ interface ErrorScreenProps {
 
 export function ErrorScreen({ error, onRetry, onBack }: ErrorScreenProps) {
   const [currentTime, setCurrentTime] = useState(new Date())
-  const { theme } = useTheme()
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -103,7 +101,7 @@ export function ErrorScreen({ error, onRetry, onBack }: ErrorScreenProps) {
             src="/logo.svg" 
             alt="Gemstone Lights" 
             className="w-full h-auto object-contain max-h-32"
-            onError={(e) => {
+            onError={() => {
               console.log('Logo failed to load from /logo.svg')
             }}
           />

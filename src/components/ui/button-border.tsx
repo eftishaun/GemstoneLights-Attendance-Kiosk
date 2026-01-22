@@ -2,7 +2,7 @@
 import { Button } from "@/components/ui/button";
 import { Moon } from "@aliimam/icons";
 import { cn } from "@/lib/utils";
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 
 export function ButtonDemo() {
   return (

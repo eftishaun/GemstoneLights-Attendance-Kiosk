@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { SettingsButton } from '@/components/ui/settings-button'
 import { BeamsBackground } from '@/components/ui/beams-background'
 import { CircularLoader } from '@/components/ui/circular-loader'
-import { useTheme } from '@/contexts/ThemeContext'
 import { CheckCircle, Clock } from 'lucide-react'
 import { formatTime, formatDate } from '@/lib/utils'
 import type { ClockEvent, Employee } from '@/types'
@@ -16,7 +15,6 @@ interface SuccessScreenProps {
 
 export function SuccessScreen({ event, employee, onComplete }: SuccessScreenProps) {
   const [currentTime, setCurrentTime] = useState(new Date())
-  const { theme } = useTheme()
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -76,7 +74,7 @@ export function SuccessScreen({ event, employee, onComplete }: SuccessScreenProp
             src="/logo.svg" 
             alt="Gemstone Lights" 
             className="w-full h-auto object-contain max-h-32"
-            onError={(e) => {
+            onError={() => {
               console.log('Logo failed to load from /logo.svg')
             }}
           />
